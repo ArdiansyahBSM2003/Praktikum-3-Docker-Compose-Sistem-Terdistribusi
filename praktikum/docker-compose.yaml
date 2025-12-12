@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  app-go:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    image: app-go-image
+    container_name: app-go-container
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  k6:
+    image: grafana/k6:latest
+    volumes:
+      - ./k6:/src
+    command: run /src/script.js
+    networks:
+      - app-network
+    depends_on:
+      - app-go
+    profiles:
+      - test  # Only run when explicitly requested (docker-compose --profile test up)
+
+networks:
+  app-network:
+    driver: bridge
+

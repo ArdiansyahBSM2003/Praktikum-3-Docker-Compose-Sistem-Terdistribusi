@@ -1,0 +1,19 @@
+# Binaries
+/app/main
+/app/*.exe
+/app/*.test
+/app/*.out
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Docker
+docker-compose.override.yaml
+
+# K6
+/k6/results/
